@@ -176,6 +176,7 @@ if menu == "実験データ分析":
 
 st.divider()
 st.header("履歴")  
+supabase.postgrest.auth(st.session_state.access_token)
 if st.button("履歴を全部消す"):
     supabase.table("calculation_history") \
         .delete() \
