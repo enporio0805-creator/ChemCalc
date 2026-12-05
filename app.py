@@ -204,6 +204,7 @@ if history:
 
         with col2:
             if st.button("削除", key=f"delete_{item['id']}"):
+                supabase.postgrest.auth(st.session_state.access_token)
                 supabase.table("calculation_history") \
                     .delete() \
                     .eq("id", item["id"]) \
