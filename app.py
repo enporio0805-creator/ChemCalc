@@ -65,38 +65,44 @@ st.write("選択された計算メニュー:", menu)
 
 if menu == "モル濃度の計算":
     st.header("モル濃度計算")
-    mol = st.number_input("物質量 (mol)",min_value=0.0)
-    volume = st.number_input("体積 (L)",min_value=0.0)
+    mol = st.number_input("物質量 (mol)", min_value=0.0)
+    volume = st.number_input("体積 (L)", min_value=0.0)
+
     if volume > 0:
         concentration = mol / volume
         st.success(f"モル濃度:{concentration:.4f} mol/L")
+
         if st.button("履歴に保存"):
-            supabase.postgrest.auth(st.session_state.access_token) 
+            supabase.postgrest.auth(st.session_state.access_token)
             supabase.table("calculation_history").insert({
-        "user_id": st.session_state.user.id,
-        "calculation_type": "モル濃度計算",
-        "result": f"{concentration:.4f} mol/L"
-    }).execute()
+                "user_id": st.session_state.user.id,
+                "calculation_type": "モル濃度計算",
+                "result": f"{concentration:.4f} mol/L"
+            }).execute()
+
+            st.success("履歴をクラウドに保存しました！")
 
     st.success("履歴をクラウドに保存しました！") 
 
 if menu == "希釈計算":
     st.header("希釈計算")
-    c1 = st.number_input("初濃度 (C1, mol/L)",min_value=0.0)
-    v1 = st.number_input("初体積 (V1, L)",min_value=0.0)
-    v2 = st.number_input("最終体積 (V2, L)",min_value=0.0)
+    c1 = st.number_input("初濃度 (C1, mol/L)", min_value=0.0)
+    v1 = st.number_input("初体積 (V1, L)", min_value=0.0)
+    v2 = st.number_input("最終体積 (V2, L)", min_value=0.0)
+
     if v2 > 0:
         c2 = (c1 * v1) / v2
         st.success(f"最終濃度 C2: {c2:.4f} mol/L")
+
         if st.button("履歴に保存"):
             supabase.postgrest.auth(st.session_state.access_token)
             supabase.table("calculation_history").insert({
-    "user_id": st.session_state.user.id,
-    "calculation_type": "希釈計算",
-    "result": f"最終濃度 C2: {c2:.4f} mol/L"
-}).execute()
+                "user_id": st.session_state.user.id,
+                "calculation_type": "希釈計算",
+                "result": f"最終濃度 C2: {c2:.4f} mol/L"
+            }).execute()
 
-st.success("履歴をクラウドに保存しました！")
+            st.success("履歴をクラウドに保存しました！")
 
 if menu == "分子量の計算":
     st.header("分子量計算")
@@ -122,18 +128,22 @@ if menu == "分子量の計算":
 
 if menu == "収率計算":
     st.header("収率計算")
-    actual= st.number_input("実際の生成物量 (g)",min_value=0.0)
-    theoretical= st.number_input("理論的生成物量 (g)",min_value=0.0)
+    actual = st.number_input("実際の生成物量 (g)", min_value=0.0)
+    theoretical = st.number_input("理論的生成物量 (g)", min_value=0.0)
+
     if theoretical > 0:
         yield_rate = (actual / theoretical) * 100
         st.success(f"収率: {yield_rate:.2f}%")
+
         if st.button("履歴に保存"):
             supabase.postgrest.auth(st.session_state.access_token)
             supabase.table("calculation_history").insert({
-    "user_id": st.session_state.user.id,
-    "calculation_type": "収率計算",
-    "result": f"収率: {yield_rate:.2f}%"
-}).execute()
+                "user_id": st.session_state.user.id,
+                "calculation_type": "収率計算",
+                "result": f"収率: {yield_rate:.2f}%"
+            }).execute()
+
+            st.success("履歴をクラウドに保存しました！")
 
 st.success("履歴をクラウドに保存しました！")
 
