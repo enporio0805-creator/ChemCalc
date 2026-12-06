@@ -3,3 +3,4 @@ numpy
 pandas
 matplotlib
 supabase
+streamlit-cookies-controller==0.0.4
