@@ -82,8 +82,6 @@ if menu == "モル濃度の計算":
 
             st.success("履歴をクラウドに保存しました！")
 
-    st.success("履歴をクラウドに保存しました！") 
-
 if menu == "希釈計算":
     st.header("希釈計算")
     c1 = st.number_input("初濃度 (C1, mol/L)", min_value=0.0)
@@ -144,8 +142,6 @@ if menu == "収率計算":
             }).execute()
 
             st.success("履歴をクラウドに保存しました！")
-
-st.success("履歴をクラウドに保存しました！")
 
 if menu == "モル計算":
     st.header("モル計算")
